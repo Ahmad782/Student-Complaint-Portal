@@ -4,6 +4,16 @@
 
 <h2>Admin Dashboard</h2>
 
+<div style="text-align:right; margin-bottom:20px;">
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit"
+                style="background:red;color:white;padding:10px 20px;border:none;border-radius:5px;cursor:pointer;">
+            Logout
+        </button>
+    </form>
+</div>
+
 <!-- 🔍 FILTER FORM (PUT HERE) -->
 <form method="GET" class="mb-3">
     <select name="status">

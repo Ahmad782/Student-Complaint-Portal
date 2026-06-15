@@ -20,13 +20,20 @@
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-            <div class="navbar-nav ms-auto gap-2">
-                <a class="nav-link" href="{{ route('home') }}">Home</a>
-                <a class="nav-link" href="{{ route('complaints.create') }}">Submit</a>
-                <a class="nav-link" href="{{ route('complaints.index') }}">Track</a>
-            </div>
-        </div>
+        <div class="navbar-nav ms-auto gap-2">
+    <a class="nav-link" href="{{ route('home') }}">Home</a>
+    <a class="nav-link" href="{{ route('complaints.create') }}">Submit</a>
+    <a class="nav-link" href="{{ route('complaints.index') }}">Track</a>
+
+    @auth
+    <form method="POST" action="{{ route('logout') }}" class="d-inline">
+        @csrf
+        <button type="submit" class="btn btn-danger btn-sm">
+            Logout
+        </button>
+    </form>
+    @endauth
+</div>
     </div>
 </nav>
 
