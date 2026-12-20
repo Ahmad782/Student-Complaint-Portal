@@ -17,7 +17,13 @@ class AdminController extends Controller
 
     $complaints = $complaints->latest()->get();
 
-    return view('admin.dashboard', compact('complaints'));
+    $counts = Complaint::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+    $stats = ['Total' => $counts->sum()];
+    foreach (['Pending', 'In Progress', 'Resolved', 'Rejected'] as $status) {
+        $stats[$status] = $counts[$status] ?? 0;
+    }
+
+    return view('admin.dashboard', compact('complaints', 'stats'));
 }
 
     public function update(Request $request, $id)
