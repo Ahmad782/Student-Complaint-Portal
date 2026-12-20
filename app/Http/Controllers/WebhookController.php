@@ -11,8 +11,12 @@ class WebhookController extends Controller
         // VERIFY (Meta GET request)
         if ($request->isMethod('get')) {
 
-            if ($request->get('hub_verify_token') === env('WEBHOOK_VERIFY_TOKEN')) {
-                return response($request->get('hub_challenge'), 200);
+            $token = config('services.whatsapp.verify_token');
+
+            // Refuse when no token is configured, otherwise a request without one would match
+            if ($token && hash_equals($token, (string) $request->query('hub_verify_token'))) {
+                return response((string) $request->query('hub_challenge'), 200)
+                    ->header('Content-Type', 'text/plain');
             }
 
             return response('Forbidden', 403);

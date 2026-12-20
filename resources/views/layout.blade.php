@@ -50,6 +50,7 @@
 <footer class="py-4 mt-5">
     <div class="container text-center text-muted small">
         © {{ date('Y') }} Student Complaint Portal — Transparent, Fast & Secure Resolution System
+        · <a href="{{ route('privacy') }}" class="text-muted">Privacy Policy</a>
     </div>
 </footer>
 

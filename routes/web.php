@@ -4,10 +4,10 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\AdminController;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 Route::get('/', [ComplaintController::class, 'home'])->name('home');
+
+Route::view('/privacy', 'privacy')->name('privacy');
 
 /* Public student complaint routes */
 Route::get('/complaints/create', [ComplaintController::class, 'create'])->name('complaints.create');
@@ -19,16 +19,6 @@ Route::get('/complaints/{complaint}', [ComplaintController::class, 'show'])->nam
 Route::get('/admin/login', function () {
     return view('auth.login');
 })->name('admin.login');
-
-/* Logout */
-Route::post('/logout', function (Request $request) {
-    Auth::logout();
-
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
-
-    return redirect('/admin/login');
-})->name('logout');
 
 /* Admin protected routes */
 Route::middleware(['auth', 'role:admin'])->group(function () {
