@@ -9,12 +9,17 @@ return new class extends Migration {
 {
     Schema::create('complaints', function (Blueprint $table) {
         $table->id();
-        $table->string('title');
+        $table->string('student_name', 100);
+        $table->string('roll_no', 50);
+        $table->string('email', 150)->nullable();
+        $table->string('phone', 30)->nullable();
+        $table->string('department', 100);
+        $table->string('semester', 50)->nullable();
+        $table->string('category', 100);
+        $table->string('priority', 30);
+        $table->string('subject', 150);
         $table->text('description');
-        $table->string('category');
-        $table->string('status')->default('pending');
-        $table->string('tracking_id')->unique();
-        $table->unsignedBigInteger('user_id')->nullable();
+        $table->string('status')->default('Pending');
         $table->timestamps();
     });
 }

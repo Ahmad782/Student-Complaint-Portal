@@ -15,11 +15,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Creates the admin login from ADMIN_EMAIL / ADMIN_PASSWORD in .env
+        if (env('ADMIN_EMAIL') && env('ADMIN_PASSWORD')) {
+            User::updateOrCreate(['email' => env('ADMIN_EMAIL')], [
+                'name' => 'Admin',
+                'password' => env('ADMIN_PASSWORD'),
+                'role' => 'admin',
+            ]);
+        }
     }
 }
